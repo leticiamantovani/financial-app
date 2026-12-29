@@ -45,18 +45,18 @@ export default function TransactionPageContent({
       {/* Cabeçalho */}
       <div className="flex flex-col gap-6 pb-6 pt-6 md:flex-row md:items-end md:justify-between md:pt-8">
         <div>
-          <h1 className="display text-display animate-rise">Transações</h1>
+          <h1 className="display text-display animate-rise">Transactions</h1>
           <p
             className="mt-3 text-lead text-muted-foreground animate-rise"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             {isEmpty ? (
-              "Nenhuma ainda."
+              "None yet."
             ) : (
               <>
                 <span className="figures">{transactions.length}</span>{" "}
-                {transactions.length === 1 ? "registro" : "registros"}, da mais
-                recente para a mais antiga.
+                {transactions.length === 1 ? "transaction" : "transactions"},
+                newest first.
               </>
             )}
           </p>
@@ -67,8 +67,8 @@ export default function TransactionPageContent({
       {isEmpty ? (
         <div className="panel p-8">
           <p className="max-w-[48ch] text-lead text-muted-foreground">
-            Seu livro ainda está em branco. Lance um depósito, uma despesa ou um
-            investimento e ele aparece aqui com data, categoria e valor.
+            Nothing here yet. Add a deposit, an expense or an investment and it
+            shows up here with its date, category and amount.
           </p>
         </div>
       ) : (
@@ -78,8 +78,8 @@ export default function TransactionPageContent({
             <DataTable
               columns={transactionColumns}
               data={paginatedTableData}
-              caption="Todas as transações"
-              emptyMessage="Nenhuma transação nesta página."
+              caption="All transactions"
+              emptyMessage="No transactions on this page."
             />
           </div>
 
@@ -91,7 +91,7 @@ export default function TransactionPageContent({
       {/* Paginação para todas as telas */}
       {totalPages > 1 && (
         <nav
-          aria-label="Paginação"
+          aria-label="Pagination"
           className="mt-8 flex items-center justify-between gap-4"
         >
           <Button
@@ -101,10 +101,10 @@ export default function TransactionPageContent({
             disabled={currentPage === 1}
           >
             <span aria-hidden>←</span>
-            <span className="sr-only sm:not-sr-only">Anterior</span>
+            <span className="sr-only sm:not-sr-only">Previous</span>
           </Button>
           <span className="whitespace-nowrap text-caption figures text-muted-foreground">
-            Página {currentPage} de {totalPages}
+            Page {currentPage} of {totalPages}
           </span>
           <Button
             variant="ghost"
@@ -112,7 +112,7 @@ export default function TransactionPageContent({
             onClick={() => setCurrentPage((p) => (p < totalPages ? p + 1 : p))}
             disabled={currentPage === totalPages}
           >
-            <span className="sr-only sm:not-sr-only">Próxima</span>
+            <span className="sr-only sm:not-sr-only">Next</span>
             <span aria-hidden>→</span>
           </Button>
         </nav>

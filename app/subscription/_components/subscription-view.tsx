@@ -12,24 +12,24 @@ const BASIC_LIMIT = 10;
 const UsageMeter = ({ used }: { used: number }) => {
   const filled = Math.min(used, BASIC_LIMIT);
   const remaining = Math.max(BASIC_LIMIT - used, 0);
-  const month = new Date().toLocaleDateString("pt-BR", { month: "long" });
+  const month = new Date().toLocaleDateString("en-US", { month: "long" });
 
   return (
     <div>
-      <p className="text-caption text-muted-foreground">Uso em {month}</p>
+      <p className="text-caption text-muted-foreground">{month} usage</p>
       <p className="mt-2 heading text-title">
         <span className="figures">{used}</span>{" "}
         <span className="text-muted-foreground">
-          de {BASIC_LIMIT} transações
+          of {BASIC_LIMIT} transactions
         </span>
       </p>
       <div
         role="meter"
-        aria-label="Transações usadas no mês"
+        aria-label="Transactions used this month"
         aria-valuemin={0}
         aria-valuemax={BASIC_LIMIT}
         aria-valuenow={filled}
-        aria-valuetext={`${used} de ${BASIC_LIMIT} transações`}
+        aria-valuetext={`${used} of ${BASIC_LIMIT} transactions`}
         className="mt-5 grid grid-cols-10 gap-1"
       >
         {Array.from({ length: BASIC_LIMIT }, (_, i) => (
@@ -45,15 +45,15 @@ const UsageMeter = ({ used }: { used: number }) => {
       </div>
       <p className="mt-4 text-muted-foreground text-pretty">
         {remaining > 0
-          ? `Restam ${remaining} ${remaining === 1 ? "transação" : "transações"} este mês. O contador zera no dia 1º.`
-          : "Você chegou ao limite deste mês. Novas transações voltam a entrar no dia 1º, ou na hora, com o Premium."}
+          ? `${remaining} ${remaining === 1 ? "transaction" : "transactions"} left this month. The count resets on the 1st.`
+          : "You’ve reached this month’s limit. You can add transactions again on the 1st, or right away with Premium."}
       </p>
     </div>
   );
 };
 
 const PLANS = [
-  { name: "Básico", price: "0", premium: false },
+  { name: "Basic", price: "0", premium: false },
   { name: "Premium", price: "19", premium: true },
 ];
 
@@ -63,14 +63,14 @@ const SubscriptionView = ({
 }: SubscriptionViewProps) => {
   const rows = [
     {
-      label: "Transações por mês",
+      label: "Transactions per month",
       basic: String(BASIC_LIMIT),
-      premium: "Sem limite",
+      premium: "Unlimited",
     },
     {
-      label: "Relatório do mês por IA",
+      label: "Monthly AI report",
       basic: null,
-      premium: "Incluído",
+      premium: "Included",
     },
   ];
 
@@ -81,15 +81,15 @@ const SubscriptionView = ({
     <main id="conteudo" className="mx-auto max-w-6xl px-4 md:px-8">
       <div className="pb-8 pt-6 md:pt-8">
         <p className="text-caption text-muted-foreground animate-rise">
-          Assinatura
+          Subscription
         </p>
         <h1
           className="mt-3 display text-display animate-rise"
           style={{ "--i": 1 } as React.CSSProperties}
         >
-          Você está no{" "}
+          You’re on{" "}
           <span className="font-medium">
-            {hasSubscription ? "Premium" : "Básico"}
+            {hasSubscription ? "Premium" : "Basic"}
           </span>
           .
         </h1>
@@ -98,8 +98,8 @@ const SubscriptionView = ({
           style={{ "--i": 2 } as React.CSSProperties}
         >
           {hasSubscription
-            ? "Transações sem limite e uma carta escrita por IA sobre cada mês."
-            : "O Básico cobre até 10 transações por mês. O Premium tira o limite e libera a carta mensal escrita por IA."}
+            ? "Unlimited transactions and an AI-written report for every month."
+            : "Basic covers up to 10 transactions a month. Premium removes the limit and unlocks the monthly AI report."}
         </p>
       </div>
 
@@ -109,7 +109,7 @@ const SubscriptionView = ({
           style={{ "--i": 3 } as React.CSSProperties}
         >
           <table className="w-full table-fixed">
-            <caption className="sr-only">Comparação entre os planos</caption>
+            <caption className="sr-only">Plan comparison</caption>
             <colgroup>
               <col className="w-[38%]" />
               <col className="w-[31%]" />
@@ -128,7 +128,7 @@ const SubscriptionView = ({
                     )}
                   >
                     <span className="block text-caption text-muted-foreground">
-                      {isCurrent(plan.premium) ? "Seu plano" : " "}
+                      {isCurrent(plan.premium) ? "Your plan" : " "}
                     </span>
                     <span className="mt-1 block heading text-title">
                       {plan.name}
@@ -139,7 +139,7 @@ const SubscriptionView = ({
                       </span>
                       <span className="text-caption text-muted-foreground">
                         {" "}
-                        /mês
+                        /month
                       </span>
                     </span>
                   </th>
@@ -167,7 +167,7 @@ const SubscriptionView = ({
                         <span aria-hidden className="text-muted-foreground">
                           —
                         </span>
-                        <span className="sr-only">Não incluído</span>
+                        <span className="sr-only">Not included</span>
                       </>
                     )}
                   </td>
@@ -191,17 +191,19 @@ const SubscriptionView = ({
         </div>
 
         <aside
-          aria-label="Uso do plano"
+          aria-label="Plan usage"
           className="panel p-6 sm:p-7 lg:col-span-5 animate-rise"
           style={{ "--i": 4 } as React.CSSProperties}
         >
           {hasSubscription ? (
             <div>
-              <p className="text-caption text-muted-foreground">Uso este mês</p>
+              <p className="text-caption text-muted-foreground">
+                Usage this month
+              </p>
               <p className="mt-2 heading text-title">
                 <span className="figures">{currentMonthTransactions}</span>{" "}
                 <span className="text-muted-foreground">
-                  transações, sem limite
+                  transactions, no limit
                 </span>
               </p>
             </div>

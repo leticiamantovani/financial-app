@@ -31,14 +31,14 @@ const AquirePlanButton = () => {
         <Link
           href={`${process.env.NEXT_PUBLIC_CUSTOMER_PORTAL_URL as string}?prefilled_email=${user.emailAddresses[0].emailAddress}`}
         >
-          Gerenciar assinatura
+          Manage subscription
         </Link>
       </Button>
     );
   }
   return (
     <Button className="w-full" onClick={handleAcquirePlanClick}>
-      Assinar Premium
+      Get Premium
     </Button>
   );
 };

@@ -10,24 +10,24 @@ import { cn } from "@/app/_lib/utils";
  */
 export const TRANSACTION_FLOW = {
   [TransactionType.DEPOSIT]: {
-    label: "Depósito",
-    plural: "Receitas",
+    label: "Deposit",
+    plural: "Income",
     sign: "+",
     text: "text-flow-income",
     fill: "bg-flow-income",
     tint: "bg-flow-income/15",
   },
   [TransactionType.EXPENSE]: {
-    label: "Despesa",
-    plural: "Despesas",
+    label: "Expense",
+    plural: "Expenses",
     sign: "−",
     text: "text-flow-expense",
     fill: "bg-flow-expense",
     tint: "bg-flow-expense/15",
   },
   [TransactionType.INVESTMENT]: {
-    label: "Investimento",
-    plural: "Investido",
+    label: "Investment",
+    plural: "Invested",
     sign: "→",
     text: "text-flow-investment",
     fill: "bg-flow-investment",
@@ -72,7 +72,7 @@ export const FlowSign = ({ type, className }: FlowSignProps) => {
 
 interface TransactionTypeBadgeProps {
   type: string;
-  /** "plural" usa o rótulo de totalização (Receitas, Despesas, Investido). */
+  /** "plural" usa o rótulo de totalização (Income, Expenses, Invested). */
   variant?: "singular" | "plural";
   className?: string;
 }

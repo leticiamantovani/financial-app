@@ -9,7 +9,7 @@ import {
 } from "@/app/transactions/_components/type-badge";
 import { Transaction } from "@prisma/client";
 import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
+
 import Link from "next/link";
 
 interface LastTransactionsProps {
@@ -17,16 +17,16 @@ interface LastTransactionsProps {
 }
 const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
   return (
-    <section aria-labelledby="recentes">
+    <section aria-labelledby="recent">
       <SectionHeading
-        id="recentes"
-        title="Últimas transações"
+        id="recent"
+        title="Latest transactions"
         aside={
           <Link
             href="/transactions"
             className="text-foreground underline decoration-input underline-offset-4 transition-colors duration-quick hover:decoration-foreground"
           >
-            Ver todas
+            View all
           </Link>
         }
       />
@@ -46,7 +46,7 @@ const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
                   <p className="truncate">{transaction.name}</p>
                   <p className="truncate text-caption text-muted-foreground">
                     <time dateTime={date.toISOString()} className="figures">
-                      {format(date, "dd MMM", { locale: ptBR })}
+                      {format(date, "MMM d")}
                     </time>{" "}
                     · {TRANSACTION_CATEGORY_LABELS[transaction.category]} ·{" "}
                     {
@@ -67,8 +67,8 @@ const LastTransactions = ({ lastTransactions }: LastTransactionsProps) => {
         </ol>
       ) : (
         <p className="border-t border-rule py-5 text-muted-foreground">
-          Nenhuma transação neste mês. As que você lançar aparecem aqui, da mais
-          recente para a mais antiga.
+          No transactions this month. The ones you add show up here, newest
+          first.
         </p>
       )}
     </section>

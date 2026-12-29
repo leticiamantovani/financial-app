@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
+
 import { Pencil, Trash2, MoreHorizontal } from "lucide-react";
 import {
   TRANSACTION_CATEGORY_LABELS,
@@ -65,7 +65,7 @@ export default function TransactionCardList({
               <p className="truncate">{t.title}</p>
               <p className="mt-0.5 truncate text-caption text-muted-foreground">
                 <time dateTime={date.toISOString()} className="figures">
-                  {format(date, "dd MMM", { locale: ptBR })}
+                  {format(date, "MMM d")}
                 </time>{" "}
                 ·{" "}
                 {
@@ -90,7 +90,7 @@ export default function TransactionCardList({
               />
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  aria-label={`Ações para ${t.title}`}
+                  aria-label={`Actions for ${t.title}`}
                   className="-mr-2 inline-flex h-9 w-9 items-center justify-center rounded text-muted-foreground transition-colors duration-quick hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <MoreHorizontal size={18} aria-hidden />
@@ -98,14 +98,14 @@ export default function TransactionCardList({
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem onClick={() => setEditTransaction(t)}>
                     <Pencil aria-hidden />
-                    Editar
+                    Edit
                   </DropdownMenuItem>
                   <DropdownMenuItem
                     onClick={() => setOpenDialogId(t.id)}
                     className="text-destructive focus:text-destructive"
                   >
                     <Trash2 aria-hidden />
-                    Excluir
+                    Delete
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -118,14 +118,14 @@ export default function TransactionCardList({
             >
               <AlertDialogContent>
                 <AlertDialogHeader>
-                  <AlertDialogTitle>Excluir esta transação?</AlertDialogTitle>
+                  <AlertDialogTitle>Delete this transaction?</AlertDialogTitle>
                   <AlertDialogDescription>
-                    “{t.title}” sai do extrato e dos totais do mês. Não dá para
-                    desfazer.
+                    “{t.title}” will be removed from the statement and the
+                    monthly totals. This can’t be undone.
                   </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
-                  <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
                   <AlertDialogAction
                     className={buttonVariants({ variant: "destructive" })}
                     onClick={() => {
@@ -133,7 +133,7 @@ export default function TransactionCardList({
                       setOpenDialogId(null);
                     }}
                   >
-                    Excluir
+                    Delete
                   </AlertDialogAction>
                 </AlertDialogFooter>
               </AlertDialogContent>

@@ -4,7 +4,7 @@ const Footer = () => {
       <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-caption text-muted-foreground sm:flex-row sm:justify-between md:px-8">
         <p>&copy; {new Date().getFullYear()} finance.ai</p>
         <p>
-          Feito por{" "}
+          Made by{" "}
           <a
             href="https://www.linkedin.com/in/leticiamantovanisilva"
             target="_blank"

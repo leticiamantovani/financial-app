@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 import { Transaction, TransactionType } from "@prisma/client";
 import AddTransactionButton from "@/app/_components/add-transaction-button";
 import Odometer from "@/app/_components/odometer";
@@ -26,7 +25,7 @@ const BalancePill = ({
   if (!balance && !depositsTotal) {
     return (
       <span className="inline-flex rounded-full bg-raised px-3 py-1.5 text-sm text-muted-foreground">
-        Nenhuma movimentação ainda
+        No activity yet
       </span>
     );
   }
@@ -35,10 +34,10 @@ const BalancePill = ({
     ? Math.round((Math.abs(balance) / depositsTotal) * 100)
     : null;
   const text = positive
-    ? `sobrou ${ratio}% do que entrou`
+    ? `${ratio}% of income left over`
     : ratio === null
-      ? "nenhuma entrada neste mês"
-      : `saiu ${ratio}% a mais do que entrou`;
+      ? "no income this month"
+      : `spent ${ratio}% more than came in`;
 
   return (
     <span
@@ -91,13 +90,9 @@ const RecentBars = ({ transactions }: { transactions: Transaction[] }) => {
         ))}
       </div>
       <figcaption className="mt-2 flex justify-between text-caption text-muted-foreground">
-        <span className="figures">
-          {format(first, "dd MMM", { locale: ptBR })}
-        </span>
-        <span>Últimos lançamentos</span>
-        <span className="figures">
-          {format(last, "dd MMM", { locale: ptBR })}
-        </span>
+        <span className="figures">{format(first, "MMM d")}</span>
+        <span>Latest transactions</span>
+        <span className="figures">{format(last, "MMM d")}</span>
       </figcaption>
     </figure>
   );
@@ -116,14 +111,14 @@ export const Balance = ({
   return (
     <div className="[container-type:inline-size]">
       <h2 className="text-muted-foreground animate-rise">
-        Saldo de {monthName}
+        {monthName} balance
       </h2>
       <p
         className="mt-2 flex items-start display text-figure animate-rise"
         style={{ "--i": 1 } as React.CSSProperties}
       >
         <span className="sr-only">
-          {balance < 0 ? "menos " : ""}
+          {balance < 0 ? "minus " : ""}
           {formatCurrency(Math.abs(balance))}
         </span>
         <span
@@ -134,7 +129,7 @@ export const Balance = ({
         </span>
         <Odometer value={integer} />
         <span aria-hidden>
-          ,<Odometer value={cents} />
+          .<Odometer value={cents} />
         </span>
       </p>
       <div
@@ -152,7 +147,7 @@ export const Balance = ({
       >
         <AddTransactionButton userCanAddTransaction={userCanAddTransaction} />
         <Button variant="outline" asChild>
-          <Link href="/transactions">Ver transações</Link>
+          <Link href="/transactions">View transactions</Link>
         </Button>
       </div>
     </div>
@@ -180,7 +175,7 @@ const SummaryCards = ({
   ];
 
   return (
-    <section aria-label="Totais do mês" className="grid min-w-0 gap-3">
+    <section aria-label="Monthly totals" className="grid min-w-0 gap-3">
       {rows.map((row, index) => {
         const flow = getFlow(row.type);
         return (
@@ -198,7 +193,7 @@ const SummaryCards = ({
             </div>
             <p className={cn("figures font-medium", flow.text)}>
               {typesPercentage[row.type]}%
-              <span className="sr-only"> do volume do mês</span>
+              <span className="sr-only"> of this month’s volume</span>
             </p>
           </div>
         );

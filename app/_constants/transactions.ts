@@ -5,39 +5,39 @@ import {
 } from "@prisma/client";
 
 export const TRANSACTION_CATEGORY_LABELS = {
-  EDUCATION: "Educação",
-  ENTERTAINMENT: "Entretenimento",
-  FOOD: "Alimentação",
-  HEALTH: "Saúde",
-  HOUSING: "Moradia",
-  OTHER: "Outros",
-  SALARY: "Salário",
-  TRANSPORTATION: "Transporte",
-  UTILITY: "Utilidades",
+  EDUCATION: "Education",
+  ENTERTAINMENT: "Entertainment",
+  FOOD: "Food",
+  HEALTH: "Health",
+  HOUSING: "Housing",
+  OTHER: "Other",
+  SALARY: "Salary",
+  TRANSPORTATION: "Transportation",
+  UTILITY: "Utilities",
 };
 
 export const TRANSACTION_PAYMENT_METHOD_LABELS = {
-  BANK_TRANSFER: "Transferência Bancária",
-  BANK_SLIP: "Boleto Bancário",
-  CASH: "Dinheiro",
-  CREDIT_CARD: "Cartão de Crédito",
-  DEBIT_CARD: "Cartão de Débito",
-  OTHER: "Outros",
+  BANK_TRANSFER: "Bank transfer",
+  BANK_SLIP: "Bank slip",
+  CASH: "Cash",
+  CREDIT_CARD: "Credit card",
+  DEBIT_CARD: "Debit card",
+  OTHER: "Other",
   PIX: "Pix",
 };
 
 export const TRANSACTION_TYPE_OPTIONS = [
   {
     value: TransactionType.EXPENSE,
-    label: "Despesa",
+    label: "Expense",
   },
   {
     value: TransactionType.DEPOSIT,
-    label: "Depósito",
+    label: "Deposit",
   },
   {
     value: TransactionType.INVESTMENT,
-    label: "Investimento",
+    label: "Investment",
   },
 ];
 

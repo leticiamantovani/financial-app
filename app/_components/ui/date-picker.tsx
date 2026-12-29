@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ptBR } from "date-fns/locale";
+
 import { CalendarIcon } from "lucide-react";
 
 import { cn } from "@/app/_lib/utils";
@@ -28,13 +28,13 @@ export const DatePicker = ({ value, onChange }: DatePickerProps) => {
         >
           <CalendarIcon />
           {value ? (
-            new Date(value).toLocaleDateString("pt-BR", {
-              day: "2-digit",
+            new Date(value).toLocaleDateString("en-US", {
+              day: "numeric",
               month: "long",
               year: "numeric",
             })
           ) : (
-            <span>Selecione uma data...</span>
+            <span>Pick a date...</span>
           )}
         </Button>
       </PopoverTrigger>
@@ -44,7 +44,6 @@ export const DatePicker = ({ value, onChange }: DatePickerProps) => {
           selected={value}
           onSelect={onChange}
           initialFocus
-          locale={ptBR}
         />
       </PopoverContent>
     </Popover>

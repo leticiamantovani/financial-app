@@ -48,20 +48,20 @@ import { FlowSign } from "../transactions/_components/type-badge";
 
 const formSchema = z.object({
   name: z.string().trim().min(1, {
-    message: "O nome é obrigatório",
+    message: "Name is required",
   }),
   amount: z.number().positive(),
   type: z.nativeEnum(TransactionType, {
-    required_error: "O tipo é obrigatório",
+    required_error: "Type is required",
   }),
   category: z.nativeEnum(TransactionCategory, {
-    required_error: "A categoria é obrigatória",
+    required_error: "Category is required",
   }),
   paymentMethod: z.nativeEnum(TransactionPaymentMethod, {
-    required_error: "O método de pagamento é obrigatório",
+    required_error: "Payment method is required",
   }),
   date: z.date({
-    required_error: "A data é obrigatória",
+    required_error: "Date is required",
   }),
 });
 
@@ -117,11 +117,11 @@ export const UpsertTransactionDialog = ({
       <DialogContent className="max-h-[90dvh] max-w-md overflow-y-auto px-4 sm:px-6">
         <DialogHeader>
           <p className="text-caption text-muted-foreground">
-            {isUpdate ? "Corrigir um registro" : "Novo registro"}
+            {isUpdate ? "Edit an entry" : "New entry"}
           </p>
-          <DialogTitle>{isUpdate ? "Editar" : "Nova"} transação</DialogTitle>
+          <DialogTitle>{isUpdate ? "Edit" : "New"} transaction</DialogTitle>
           <DialogDescription>
-            Ela entra no extrato do mês da data que você escolher.
+            It goes into the statement for the month of the date you pick.
           </DialogDescription>
         </DialogHeader>
 
@@ -132,9 +132,9 @@ export const UpsertTransactionDialog = ({
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nome</FormLabel>
+                  <FormLabel>Name</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ex.: Aluguel de dezembro" {...field} />
+                    <Input placeholder="e.g. December rent" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -146,10 +146,10 @@ export const UpsertTransactionDialog = ({
               name="amount"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Valor</FormLabel>
+                  <FormLabel>Amount</FormLabel>
                   <FormControl>
                     <MoneyInput
-                      placeholder="R$ 0,00"
+                      placeholder="R$ 0.00"
                       value={field.value}
                       onValueChange={({ floatValue }) =>
                         field.onChange(floatValue)
@@ -168,14 +168,14 @@ export const UpsertTransactionDialog = ({
               name="type"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Tipo</FormLabel>
+                  <FormLabel>Type</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Depósito, despesa ou investimento" />
+                        <SelectValue placeholder="Deposit, expense or investment" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -199,14 +199,14 @@ export const UpsertTransactionDialog = ({
               name="paymentMethod"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Método de pagamento</FormLabel>
+                  <FormLabel>Payment method</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Como foi pago" />
+                        <SelectValue placeholder="How it was paid" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -227,14 +227,14 @@ export const UpsertTransactionDialog = ({
               name="category"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Categoria</FormLabel>
+                  <FormLabel>Category</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Categoria" />
+                        <SelectValue placeholder="Category" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -255,7 +255,7 @@ export const UpsertTransactionDialog = ({
               name="date"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Data</FormLabel>
+                  <FormLabel>Date</FormLabel>
                   <DatePicker value={field.value} onChange={field.onChange} />
                   <FormMessage />
                 </FormItem>
@@ -269,7 +269,7 @@ export const UpsertTransactionDialog = ({
                   variant="ghost"
                   className="w-full sm:w-auto"
                 >
-                  Cancelar
+                  Cancel
                 </Button>
               </DialogClose>
               <Button
@@ -278,10 +278,10 @@ export const UpsertTransactionDialog = ({
                 disabled={form.formState.isSubmitting}
               >
                 {form.formState.isSubmitting
-                  ? "Salvando..."
+                  ? "Saving..."
                   : isUpdate
-                    ? "Salvar alterações"
-                    : "Lançar transação"}
+                    ? "Save changes"
+                    : "Add transaction"}
               </Button>
             </DialogFooter>
           </form>

@@ -26,11 +26,11 @@ export const generateAiReport = async ({ date }: GenerateAiReportSchema) => {
   const transactions = await getMonthTransactions(date);
   console.log("TRANSACTIONS", transactions);
 
-  const content = `Gere um relatório com insights sobre as minhas finanças, com dicas e orientações de como melhorar minha vida financeira. As transações estão divididas por ponto e vírgula. A estrutura de cada uma é {DATA}-{TIPO}-{VALOR}-{CATEGORIA}. São elas:
+  const content = `Write a report in English with insights about my finances, including tips and guidance on how to improve my financial life. The transactions are separated by semicolons. Each one follows the structure {DATE}-{AMOUNT}-{TYPE}-{CATEGORY}. Here they are:
   ${transactions
     .map(
       (transaction) =>
-        `${transaction.date.toLocaleDateString("pt-BR")}-R$${transaction.amount}-${transaction.type}-${transaction.category}`,
+        `${transaction.date.toLocaleDateString("en-US")}-R$${transaction.amount}-${transaction.type}-${transaction.category}`,
     )
     .join(";")}`;
 
@@ -40,7 +40,7 @@ export const generateAiReport = async ({ date }: GenerateAiReportSchema) => {
       {
         role: "system",
         content:
-          "Você é um especialista em gestão e organização de finanças pessoais. Você ajuda as pessoas a organizarem melhor as suas finanças.",
+          "You are an expert in personal finance management and organization. You help people organize their finances better.",
       },
       {
         role: "user",

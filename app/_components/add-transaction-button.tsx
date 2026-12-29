@@ -34,13 +34,14 @@ const AddTransactionButton = ({
                 disabled={!userCanAddTransaction}
               >
                 <PlusIcon aria-hidden />
-                Nova transação
+                New transaction
               </Button>
             </span>
           </TooltipTrigger>
           {!userCanAddTransaction && (
             <TooltipContent>
-              Limite de 10 transações do plano Básico atingido este mês
+              You have reached the Basic plan limit of 10 transactions this
+              month
             </TooltipContent>
           )}
         </Tooltip>

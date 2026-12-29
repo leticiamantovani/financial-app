@@ -18,7 +18,7 @@ const EditTransactionButton = ({ transaction }: EditTransactionButtonProps) => {
         variant="ghost"
         size="icon"
         onClick={() => setDialogIsOpen(true)}
-        aria-label={`Editar ${transaction.name}`}
+        aria-label={`Edit ${transaction.name}`}
       >
         <PencilIcon aria-hidden />
       </Button>

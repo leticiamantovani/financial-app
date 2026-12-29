@@ -9,7 +9,7 @@ import { clerkAppearance } from "./_styles/clerk-appearance";
 export const metadata: Metadata = {
   title: "finance.ai",
   description:
-    "Registre depósitos, despesas e investimentos e acompanhe o saldo de cada mês.",
+    "Track deposits, expenses and investments, and see your balance every month.",
   icons: {
     icon: "/logo.png",
   },
@@ -21,13 +21,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${fontVariables} dark`}>
+    <html lang="en" className={`${fontVariables} dark`}>
       <body className="antialiased">
         <a
           href="#conteudo"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-caption focus:font-medium focus:text-primary-foreground"
         >
-          Pular para o conteúdo
+          Skip to content
         </a>
         <ClerkProvider appearance={clerkAppearance}>{children}</ClerkProvider>
         <Toaster />

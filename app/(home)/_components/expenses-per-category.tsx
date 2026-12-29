@@ -24,8 +24,8 @@ const ExpensesPerCategory = ({
   );
 
   return (
-    <section aria-labelledby="categorias">
-      <SectionHeading id="categorias" title="Gastos por categoria" />
+    <section aria-labelledby="categories">
+      <SectionHeading id="categories" title="Spending by category" />
 
       {sorted.length > 0 ? (
         <ol className="grid grid-cols-2 gap-2.5">
@@ -57,7 +57,7 @@ const ExpensesPerCategory = ({
         </ol>
       ) : (
         <p className="border-t border-rule py-5 text-muted-foreground">
-          Nenhuma despesa lançada neste mês.
+          No expenses recorded this month.
         </p>
       )}
     </section>

@@ -18,7 +18,6 @@ import Markdown from "react-markdown";
 import Link from "next/link";
 import { cn } from "@/app/_lib/utils";
 import { format } from "date-fns";
-import { ptBR } from "date-fns/locale";
 
 interface AiReportButtonProps {
   date: string;
@@ -43,7 +42,7 @@ const AiMark = ({ className }: { className?: string }) => (
       <path d="M1 6c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" />
       <path d="M1 9.5c2.3-1.6 4.7-1.6 7 0s4.7 1.6 7 0" />
     </svg>
-    por IA
+    by AI
   </span>
 );
 
@@ -56,9 +55,7 @@ const AiReportButton = ({
   const [reportIsLoading, setReportIsLoading] = useState(false);
 
   const [year, month] = date.split("-").map(Number);
-  const periodLabel = format(new Date(year, month - 1, 1), "MMMM 'de' yyyy", {
-    locale: ptBR,
-  });
+  const periodLabel = format(new Date(year, month - 1, 1), "MMMM yyyy");
 
   const handleGenerateReportClick = async () => {
     try {
@@ -76,8 +73,7 @@ const AiReportButton = ({
     <Dialog>
       <DialogTrigger asChild>
         <Button variant="outline" className={cn("bg-surface", className)}>
-          Relatório do mês
-          <AiMark className="text-muted-foreground" />
+          Monthly report <AiMark className="text-muted-foreground" />
         </Button>
       </DialogTrigger>
 
@@ -86,11 +82,11 @@ const AiReportButton = ({
           <>
             <DialogHeader>
               <p className="text-caption text-muted-foreground">
-                Relatório de {periodLabel}
+                {periodLabel} report
               </p>
-              <DialogTitle>Uma carta sobre o seu mês</DialogTitle>
+              <DialogTitle>Your month, in a few paragraphs</DialogTitle>
               <DialogDescription>
-                Um resumo escrito a partir das suas transações de {periodLabel}.
+                A summary written from your {periodLabel} transactions.
               </DialogDescription>
             </DialogHeader>
 
@@ -102,7 +98,7 @@ const AiReportButton = ({
               >
                 {reportIsLoading ? (
                   <p className="text-lg font-light text-muted-foreground">
-                    Escrevendo
+                    Writing{" "}
                     <span aria-hidden className="animate-caret">
                       ▍
                     </span>
@@ -113,50 +109,49 @@ const AiReportButton = ({
                   </div>
                 ) : (
                   <p className="text-lg font-light text-muted-foreground">
-                    Ainda não há carta para este mês. Gere uma para ler, em
-                    poucos parágrafos, o que os seus números dizem.
+                    No report for this month yet. Generate one to read, in a few
+                    paragraphs, what your numbers say.
                   </p>
                 )}
               </div>
             </ScrollArea>
 
             <p className="border-t border-rule pt-3 text-caption text-muted-foreground">
-              Escrito <AiMark className="text-sm text-foreground" />, com base
-              nos seus lançamentos. Os valores do extrato são a referência; a
-              leitura pode errar.
+              Written <AiMark className="text-sm text-foreground" />, based on
+              your transactions. Your statement figures are the source of truth;
+              the analysis can be wrong.
             </p>
 
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="ghost">Fechar</Button>
+                <Button variant="ghost">Close</Button>
               </DialogClose>
               <Button
                 onClick={handleGenerateReportClick}
                 disabled={reportIsLoading}
               >
-                {report ? "Gerar de novo" : "Gerar relatório"}
+                {report ? "Regenerate" : "Generate report"}
               </Button>
             </DialogFooter>
           </>
         ) : (
           <>
             <DialogHeader>
-              <p className="text-caption text-muted-foreground">
-                Plano Premium
-              </p>
-              <DialogTitle>Relatório do mês</DialogTitle>
+              <p className="text-caption text-muted-foreground">Premium plan</p>
+              <DialogTitle>Monthly report</DialogTitle>
               <DialogDescription>
-                No Premium, a IA lê as transações de {periodLabel} e escreve uma
-                carta curta sobre o mês. O plano Básico não inclui o relatório.
+                On Premium, AI reads your {periodLabel} transactions and writes
+                a short summary of the month. The Basic plan doesn’t include the
+                report.
               </DialogDescription>
             </DialogHeader>
 
             <DialogFooter>
               <DialogClose asChild>
-                <Button variant="ghost">Agora não</Button>
+                <Button variant="ghost">Not now</Button>
               </DialogClose>
               <Button asChild>
-                <Link href="/subscription">Ver planos</Link>
+                <Link href="/subscription">See plans</Link>
               </Button>
             </DialogFooter>
           </>

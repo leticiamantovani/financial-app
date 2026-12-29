@@ -11,8 +11,8 @@ export const MoneyInput = forwardRef(
     return (
       <NumericFormat
         {...props}
-        thousandSeparator="."
-        decimalSeparator=","
+        thousandSeparator=","
+        decimalSeparator="."
         prefix="R$ "
         allowNegative={false}
         customInput={Input}

@@ -26,7 +26,7 @@ const DeleteTransactionButton = ({
   const handleDelete = async () => {
     try {
       await deleteTransaction({ transactionId });
-      toast.success("Transação excluída do extrato.");
+      toast.success("Transaction deleted.");
     } catch (error) {
       console.error(error);
     }
@@ -40,7 +40,7 @@ const DeleteTransactionButton = ({
           size="icon"
           className="hover:text-destructive"
           aria-label={
-            transactionName ? `Excluir ${transactionName}` : "Excluir transação"
+            transactionName ? `Delete ${transactionName}` : "Delete transaction"
           }
         >
           <TrashIcon aria-hidden />
@@ -48,19 +48,19 @@ const DeleteTransactionButton = ({
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Excluir esta transação?</AlertDialogTitle>
+          <AlertDialogTitle>Delete this transaction?</AlertDialogTitle>
           <AlertDialogDescription>
-            {transactionName ? `“${transactionName}” sai` : "Ela sai"} do
-            extrato e dos totais do mês. Não dá para desfazer.
+            {transactionName ? `“${transactionName}”` : "It"} will be removed
+            from the statement and the monthly totals. This can’t be undone.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
           <AlertDialogAction
             onClick={handleDelete}
             className={buttonVariants({ variant: "destructive" })}
           >
-            Excluir
+            Delete
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

@@ -36,7 +36,7 @@ export function DataTable<TData, TValue>({
   columns,
   data,
   caption,
-  emptyMessage = "Nada para mostrar.",
+  emptyMessage = "Nothing to show.",
 }: DataTableProps<TData, TValue>) {
   const table = useReactTable({
     data,

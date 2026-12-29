@@ -9,9 +9,9 @@ import { Menu, X } from "lucide-react";
 import { cn } from "../_lib/utils";
 
 const LINKS = [
-  { href: "/", label: "Extrato" },
-  { href: "/transactions", label: "Transações" },
-  { href: "/subscription", label: "Assinatura" },
+  { href: "/", label: "Overview" },
+  { href: "/transactions", label: "Transactions" },
+  { href: "/subscription", label: "Subscription" },
 ];
 
 const Navbar = () => {
@@ -24,12 +24,12 @@ const Navbar = () => {
     <header>
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-4 md:px-8">
         <div className="flex items-center gap-8">
-          <Link href="/" aria-label="finance.ai, ir para o extrato">
+          <Link href="/" aria-label="finance.ai, go to overview">
             <Image src="/logo.svg" width={140} height={32} alt="" priority />
           </Link>
 
           {/* navegação segmentada: a aba atual vira um bloco claro */}
-          <nav aria-label="Principal" className="hidden md:block">
+          <nav aria-label="Main" className="hidden md:block">
             <ul className="flex gap-1 rounded-full bg-surface p-1">
               {LINKS.map((link) => {
                 const active = pathName === link.href;
@@ -63,7 +63,7 @@ const Navbar = () => {
             type="button"
             className="inline-flex h-10 w-10 items-center justify-center rounded bg-surface text-foreground hover:bg-accent md:hidden"
             onClick={toggleMenu}
-            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="menu-mobile"
           >
@@ -85,14 +85,14 @@ const Navbar = () => {
           <button
             type="button"
             onClick={() => setIsMenuOpen(false)}
-            aria-label="Fechar menu"
+            aria-label="Close menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded text-muted-foreground hover:bg-accent hover:text-foreground"
           >
             <X size={18} />
           </button>
         </div>
 
-        <nav aria-label="Principal (mobile)" className="px-3">
+        <nav aria-label="Main (mobile)" className="px-3">
           <ul className="space-y-1">
             {LINKS.map((link) => {
               const active = pathName === link.href;

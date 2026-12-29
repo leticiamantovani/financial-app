@@ -11,18 +11,18 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const MONTHS = [
-  { value: "01", label: "Janeiro" },
-  { value: "02", label: "Fevereiro" },
-  { value: "03", label: "Março" },
-  { value: "04", label: "Abril" },
-  { value: "05", label: "Maio" },
-  { value: "06", label: "Junho" },
-  { value: "07", label: "Julho" },
-  { value: "08", label: "Agosto" },
-  { value: "09", label: "Setembro" },
-  { value: "10", label: "Outubro" },
-  { value: "11", label: "Novembro" },
-  { value: "12", label: "Dezembro" },
+  { value: "01", label: "January" },
+  { value: "02", label: "February" },
+  { value: "03", label: "March" },
+  { value: "04", label: "April" },
+  { value: "05", label: "May" },
+  { value: "06", label: "June" },
+  { value: "07", label: "July" },
+  { value: "08", label: "August" },
+  { value: "09", label: "September" },
+  { value: "10", label: "October" },
+  { value: "11", label: "November" },
+  { value: "12", label: "December" },
 ];
 
 const TimeSelect = () => {
@@ -59,10 +59,10 @@ const TimeSelect = () => {
         defaultValue={String(selectedYear)}
       >
         <SelectTrigger
-          aria-label="Ano"
+          aria-label="Year"
           className="w-[96px] border-transparent bg-surface figures hover:bg-accent"
         >
-          <SelectValue placeholder="Ano" />
+          <SelectValue placeholder="Year" />
         </SelectTrigger>
         <SelectContent>
           {yearRange.map((year) => (
@@ -79,10 +79,10 @@ const TimeSelect = () => {
         defaultValue={selectedMonth}
       >
         <SelectTrigger
-          aria-label="Mês"
+          aria-label="Month"
           className="w-[148px] border-transparent bg-surface hover:bg-accent"
         >
-          <SelectValue placeholder="Mês" />
+          <SelectValue placeholder="Month" />
         </SelectTrigger>
         <SelectContent>
           {MONTHS.map((month) => (

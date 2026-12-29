@@ -42,28 +42,28 @@ const LoginPage = async () => {
 
         <div>
           <h1 className="max-w-[14ch] display text-display text-balance animate-rise">
-            Quanto <span className="font-medium">sobrou</span> este mês?
+            How much is <span className="font-medium">left</span> this month?
           </h1>
           <p
             className="mt-6 max-w-[44ch] text-lead text-muted-foreground text-pretty animate-rise"
             style={{ "--i": 1 } as React.CSSProperties}
           >
-            Lance o que entra, o que sai e o que vai para investimento. O
-            finance.ai fecha a conta do mês e mostra o saldo. No Premium, a IA
-            ainda analisa os seus gastos e gera um relatório do mês.
+            Log what comes in, what goes out and what you invest. finance.ai
+            closes out the month and shows your balance. On Premium, AI also
+            analyzes your spending and writes a monthly report.
           </p>
           <div
             className="mt-10 animate-rise"
             style={{ "--i": 2 } as React.CSSProperties}
           >
             <SignInButton>
-              <Button size="lg">Entrar ou criar conta</Button>
+              <Button size="lg">Sign in or create an account</Button>
             </SignInButton>
           </div>
         </div>
 
         <p className="text-caption text-muted-foreground">
-          Plano Básico gratuito, com até 10 transações por mês.
+          Free Basic plan, with up to 10 transactions a month.
         </p>
       </div>
 
@@ -77,7 +77,7 @@ const LoginPage = async () => {
           style={{ "--i": 3 } as React.CSSProperties}
         >
           <p className="text-lead text-muted-foreground">
-            Em novembro, sobraram
+            Left over in November
           </p>
           <p className="mt-2 flex items-start display text-[4rem] leading-none">
             <span className="mr-1.5 mt-3 text-base font-normal text-muted-foreground">
@@ -85,11 +85,11 @@ const LoginPage = async () => {
             </span>
             <Odometer value={sample.integer} />
             <span className="text-muted-foreground">
-              ,<Odometer value={sample.cents} />
+              .<Odometer value={sample.cents} />
             </span>
           </p>
           <p className="mt-3 text-muted-foreground">
-            de {formatCurrency(SAMPLE[0].amount)} que entraram.
+            out of {formatCurrency(SAMPLE[0].amount)} that came in.
           </p>
 
           <div className="mt-8 space-y-4 border-t border-rule pt-6">
