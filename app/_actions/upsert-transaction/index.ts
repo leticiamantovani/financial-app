@@ -31,5 +31,6 @@ export const upsertTransaction = async (params: UpsertTransactionParams) => {
     create: { ...params, userId },
     where: { id: params?.id || "" },
   });
+  revalidatePath("/");
   revalidatePath("/transactions");
 };

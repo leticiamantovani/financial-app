@@ -16,11 +16,11 @@ const EditTransactionButton = ({ transaction }: EditTransactionButtonProps) => {
     <>
       <Button
         variant="ghost"
-        className="text-muted-foreground"
         size="icon"
         onClick={() => setDialogIsOpen(true)}
+        aria-label={`Editar ${transaction.name}`}
       >
-        <PencilIcon />
+        <PencilIcon aria-hidden />
       </Button>
       <UpsertTransactionDialog
         isOpen={dialogIsOpen}

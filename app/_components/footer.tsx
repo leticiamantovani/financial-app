@@ -1,23 +1,15 @@
-"use client";
-
 const Footer = () => {
   return (
-    <footer className="mt-16 border-t border-white/10 bg-background text-muted-foreground">
-      <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-        {/* Esquerda */}
-        <p className="text-center sm:text-left">
-          &copy; {new Date().getFullYear()} Finance.ia Todos os direitos
-          reservados.
-        </p>
-
-        {/* Direita */}
-        <p className="text-center sm:text-right">
-          Made with <span className="text-pink-500">♥</span> by{" "}
+    <footer className="mt-24 border-t border-rule">
+      <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-caption text-muted-foreground sm:flex-row sm:justify-between md:px-8">
+        <p>&copy; {new Date().getFullYear()} finance.ai</p>
+        <p>
+          Feito por{" "}
           <a
             href="https://www.linkedin.com/in/leticiamantovanisilva"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-white"
+            className="text-foreground underline decoration-input underline-offset-4 transition-colors duration-quick hover:decoration-primary"
           >
             Leticia Mantovani
           </a>

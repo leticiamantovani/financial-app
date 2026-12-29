@@ -16,6 +16,7 @@ export const MoneyInput = forwardRef(
         prefix="R$ "
         allowNegative={false}
         customInput={Input}
+        className="figures"
         getInputRef={ref}
       />
     );

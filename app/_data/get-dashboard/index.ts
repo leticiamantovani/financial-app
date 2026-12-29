@@ -21,40 +21,53 @@ export const getDashboard = async (date: string) => {
     },
   };
 
-  const depositsTotal = Number(
-    (
-      await db.transaction.aggregate({
-        where: { ...where, type: "DEPOSIT" },
-        _sum: { amount: true },
-      })
-    )?._sum?.amount,
-  );
-  const investmentsTotal = Number(
-    (
-      await db.transaction.aggregate({
-        where: { ...where, type: "INVESTMENT" },
-        _sum: { amount: true },
-      })
-    )?._sum?.amount,
-  );
-  const expensesTotal = Number(
-    (
-      await db.transaction.aggregate({
-        where: { ...where, type: "EXPENSE" },
-        _sum: { amount: true },
-      })
-    )?._sum?.amount,
-  );
+  const [
+    depositsAggregate,
+    investmentsAggregate,
+    expensesAggregate,
+    transactionsAggregate,
+    expensesPerCategory,
+    lastTransactions,
+  ] = await Promise.all([
+    db.transaction.aggregate({
+      where: { ...where, type: "DEPOSIT" },
+      _sum: { amount: true },
+    }),
+    db.transaction.aggregate({
+      where: { ...where, type: "INVESTMENT" },
+      _sum: { amount: true },
+    }),
+    db.transaction.aggregate({
+      where: { ...where, type: "EXPENSE" },
+      _sum: { amount: true },
+    }),
+    db.transaction.aggregate({
+      where,
+      _sum: { amount: true },
+    }),
+    db.transaction.groupBy({
+      by: ["category"],
+      where: {
+        ...where,
+        type: TransactionType.EXPENSE,
+      },
+      _sum: {
+        amount: true,
+      },
+    }),
+    db.transaction.findMany({
+      where,
+      orderBy: { date: "desc" },
+      take: 10,
+    }),
+  ]);
+
+  const depositsTotal = Number(depositsAggregate?._sum?.amount);
+  const investmentsTotal = Number(investmentsAggregate?._sum?.amount);
+  const expensesTotal = Number(expensesAggregate?._sum?.amount);
   const balance = depositsTotal - investmentsTotal - expensesTotal;
 
-  const transactionsTotal = Number(
-    (
-      await db.transaction.aggregate({
-        where,
-        _sum: { amount: true },
-      })
-    )._sum.amount,
-  );
+  const transactionsTotal = Number(transactionsAggregate._sum.amount);
 
   const typesPercentage: TransactionPercentagePerType = {
     [TransactionType.DEPOSIT]: Math.round(
@@ -68,30 +81,14 @@ export const getDashboard = async (date: string) => {
     ),
   };
 
-  const totalExpensePerCategory: TotalExpensePerCategory[] = (
-    await db.transaction.groupBy({
-      by: ["category"],
-      where: {
-        ...where,
-        type: TransactionType.EXPENSE,
-      },
-      _sum: {
-        amount: true,
-      },
-    })
-  ).map((category) => ({
-    category: category.category,
-    totalAmount: Number(category._sum.amount),
-    percentageOfTotal: Math.round(
-      (Number(category._sum.amount) / Number(expensesTotal || 1)) * 100,
-    ),
-  }));
-
-  const lastTransactions = await db.transaction.findMany({
-    where,
-    orderBy: { date: "desc" },
-    take: 10,
-  });
+  const totalExpensePerCategory: TotalExpensePerCategory[] =
+    expensesPerCategory.map((category) => ({
+      category: category.category,
+      totalAmount: Number(category._sum.amount),
+      percentageOfTotal: Math.round(
+        (Number(category._sum.amount) / Number(expensesTotal || 1)) * 100,
+      ),
+    }));
 
   return {
     balance,

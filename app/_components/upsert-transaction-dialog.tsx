@@ -44,6 +44,7 @@ import {
 import { DatePicker } from "./ui/date-picker";
 import { upsertTransaction } from "../_actions/upsert-transaction";
 import React from "react";
+import { FlowSign } from "../transactions/_components/type-badge";
 
 const formSchema = z.object({
   name: z.string().trim().min(1, {
@@ -113,16 +114,19 @@ export const UpsertTransactionDialog = ({
         }
       }}
     >
-      <DialogContent className="w-[95vw] max-w-md sm:rounded-lg max-h-[90dvh] overflow-y-auto px-4 sm:px-6 shadow-lg">
-        <DialogHeader className="text-center">
-          <DialogTitle>
-            {isUpdate ? "Atualizar" : "Criar"} transação
-          </DialogTitle>
-          <DialogDescription>Insira as informações abaixo</DialogDescription>
+      <DialogContent className="max-h-[90dvh] max-w-md overflow-y-auto px-4 sm:px-6">
+        <DialogHeader>
+          <p className="text-caption text-muted-foreground">
+            {isUpdate ? "Corrigir um registro" : "Novo registro"}
+          </p>
+          <DialogTitle>{isUpdate ? "Editar" : "Nova"} transação</DialogTitle>
+          <DialogDescription>
+            Ela entra no extrato do mês da data que você escolher.
+          </DialogDescription>
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <FormField
               control={form.control}
               name="name"
@@ -130,7 +134,7 @@ export const UpsertTransactionDialog = ({
                 <FormItem>
                   <FormLabel>Nome</FormLabel>
                   <FormControl>
-                    <Input placeholder="Digite o nome..." {...field} />
+                    <Input placeholder="Ex.: Aluguel de dezembro" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -145,7 +149,7 @@ export const UpsertTransactionDialog = ({
                   <FormLabel>Valor</FormLabel>
                   <FormControl>
                     <MoneyInput
-                      placeholder="Digite o valor..."
+                      placeholder="R$ 0,00"
                       value={field.value}
                       onValueChange={({ floatValue }) =>
                         field.onChange(floatValue)
@@ -171,13 +175,16 @@ export const UpsertTransactionDialog = ({
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Selecione um tipo de transação..." />
+                        <SelectValue placeholder="Depósito, despesa ou investimento" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
                       {TRANSACTION_TYPE_OPTIONS.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
-                          {option.label}
+                          <span className="inline-flex items-baseline gap-2">
+                            <FlowSign type={option.value} />
+                            {option.label}
+                          </span>
                         </SelectItem>
                       ))}
                     </SelectContent>
@@ -199,7 +206,7 @@ export const UpsertTransactionDialog = ({
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Selecione um método de pagamento..." />
+                        <SelectValue placeholder="Como foi pago" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -227,7 +234,7 @@ export const UpsertTransactionDialog = ({
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Selecione a categoria..." />
+                        <SelectValue placeholder="Categoria" />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
@@ -255,14 +262,26 @@ export const UpsertTransactionDialog = ({
               )}
             />
 
-            <DialogFooter className="flex flex-col-reverse sm:flex-row sm:justify-end gap-y-3 sm:gap-2 pt-4">
+            <DialogFooter>
               <DialogClose asChild>
-                <Button type="button" variant="outline" className="w-full sm:w-auto">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  className="w-full sm:w-auto"
+                >
                   Cancelar
                 </Button>
               </DialogClose>
-              <Button type="submit" className="w-full sm:w-auto">
-                {isUpdate ? "Atualizar" : "Criar"} transação
+              <Button
+                type="submit"
+                className="w-full sm:w-auto"
+                disabled={form.formState.isSubmitting}
+              >
+                {form.formState.isSubmitting
+                  ? "Salvando..."
+                  : isUpdate
+                    ? "Salvar alterações"
+                    : "Lançar transação"}
               </Button>
             </DialogFooter>
           </form>

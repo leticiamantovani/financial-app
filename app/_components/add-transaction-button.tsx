@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { UpsertTransactionDialog } from "./upsert-transaction-dialog";
 import { Button } from "./ui/button";
-import { ArrowDownUpIcon } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import {
   Tooltip,
   TooltipContent,
@@ -23,20 +23,26 @@ const AddTransactionButton = ({
     <>
       <TooltipProvider>
         <Tooltip>
+          {/* span focável: botão desabilitado não dispara o tooltip */}
           <TooltipTrigger asChild>
-            <Button
-              onClick={() => setDialogIsOpen(true)}
-              disabled={!userCanAddTransaction}
-              className="rounded-full font-bold text-sm h-9 px-4 py-2 max-w-[190px] whitespace-nowrap flex items-center gap-2 sm:text-base sm:h-10 sm:px-6 sm:max-w-none"
+            <span
+              tabIndex={userCanAddTransaction ? undefined : 0}
+              className="inline-flex"
             >
-              <span>Adicionar transação</span>
-              <ArrowDownUpIcon className="w-4 h-4" />
-            </Button>
+              <Button
+                onClick={() => setDialogIsOpen(true)}
+                disabled={!userCanAddTransaction}
+              >
+                <PlusIcon aria-hidden />
+                Nova transação
+              </Button>
+            </span>
           </TooltipTrigger>
-          <TooltipContent>
-            {!userCanAddTransaction &&
-              "você atingiu o limite de transações para este mês"}
-          </TooltipContent>
+          {!userCanAddTransaction && (
+            <TooltipContent>
+              Limite de 10 transações do plano Básico atingido este mês
+            </TooltipContent>
+          )}
         </Tooltip>
       </TooltipProvider>
 

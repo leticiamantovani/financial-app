@@ -33,9 +33,9 @@ export const EditTransactionButton = ({
         variant="ghost"
         size="icon"
         onClick={() => setDialogIsOpen(true)}
-        className="text-muted-foreground"
+        aria-label={`Editar ${transaction.name}`}
       >
-        <PencilIcon className="w-4 h-4" />
+        <PencilIcon aria-hidden />
       </Button>
 
       <UpsertTransactionDialog

@@ -2,71 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: transparent; /* Adjusted to be transparent */
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 102 59% 44%; /* Adjusted for #55B02E */
-    --primary-foreground: 355.7 100% 97.3%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0 100%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 102 59% 44%; /* Adjusted for #55B02E */
-    --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-  }
-
-  .dark {
-    --background: 20 14.3% 4.1%;
-    --foreground: 0 0% 95%;
-    --card: transparent; /* Adjusted to be transparent */
-    --card-foreground: 0 0% 95%;
-    --popover: 0 0% 9%;
-    --popover-foreground: 0 0% 95%;
-    --primary: 102 59% 44%; /* Adjusted for #55B02E */
-    --primary-foreground: 0 0 100% --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0 100%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 12 6.5% 15.1%;
-    --accent-foreground: 0 0 100%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 85.7% 97.3%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 102 59% 44%; /* Adjusted for #55B02E */
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
+/* Tokens ficam em app/_styles/tokens.css, importado antes deste arquivo. */
 
 @layer base {
   * {
@@ -76,6 +12,252 @@ body {
     @apply h-full;
   }
   body {
-    @apply h-full bg-background text-foreground;
+    @apply min-h-full bg-background font-sans text-body text-foreground;
+    font-feature-settings: "kern", "liga";
   }
+  body::before {
+    /* listras onduladas do símbolo, atrás do conteúdo */
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--wave);
+    opacity: var(--wave-opacity);
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.35);
+    color: hsl(var(--foreground));
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Valores: dígitos alinhados (mesma largura) e de altura de caixa-alta. */
+  .figures {
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  /* Títulos de página e números grandes: pesados e apertados. */
+  .display {
+    font-weight: var(--weight-figure);
+    letter-spacing: -0.04em;
+  }
+  /* Títulos de cartão. */
+  .heading {
+    font-weight: var(--weight-heading);
+    letter-spacing: -0.015em;
+  }
+  /* Cartão do painel. */
+  .panel {
+    border-radius: var(--radius-panel);
+    border: var(--rule-thin) solid hsl(var(--rule));
+    background: hsl(var(--surface));
+  }
+  /* Barra que cresce de baixo para cima (gráfico). */
+  .animate-grow {
+    transform-origin: bottom;
+    animation: grow var(--dur-grow) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  /* ── Entrada ─────────────────────────────────────────────────────
+   * Blocos sobem de leve enquanto aparecem. Defina --i para escalonar. */
+  .animate-rise {
+    animation: rise var(--dur-rise) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  .animate-caret {
+    animation: caret 1s steps(1) infinite;
+  }
+
+  /* ── Contador do saldo ───────────────────────────────────────────
+   * Cada dígito é uma fita de 0–9 que rola até --d. */
+  .odometer-digit {
+    display: inline-block;
+    height: var(--odometer-step);
+    overflow-x: visible;
+    overflow-y: clip;
+    vertical-align: top;
+  }
+  .odometer-reel {
+    display: flex;
+    flex-direction: column;
+    animation: roll var(--dur-roll) var(--ease-roll) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+  .odometer-reel > span {
+    height: var(--odometer-step);
+    line-height: var(--odometer-step);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--d, 0) * var(--odometer-step) * -1));
+  }
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Relatório escrito por IA ──────────────────────────────────────
+ * Corpo leve e arejado; títulos no peso da marca. */
+.report {
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: hsl(var(--foreground));
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.report > * + * {
+  margin-top: 0.85em;
+}
+.report h1,
+.report h2,
+.report h3 {
+  font-weight: var(--weight-heading);
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-top: 1.6em;
+}
+.report > :first-child {
+  margin-top: 0;
+}
+.report h1 {
+  font-size: 1.75rem;
+}
+.report h2 {
+  font-size: 1.5rem;
+}
+.report h3 {
+  font-size: 1.25rem;
+}
+.report h4 {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+  margin-top: 1.4em;
+}
+.report strong {
+  font-weight: 600;
+}
+/* a Outfit não tem itálico: a ênfase sobe um peso em vez de inclinar */
+.report em {
+  font-style: normal;
+  font-weight: 400;
+  color: hsl(var(--foreground));
+}
+.report ul,
+.report ol {
+  padding-left: 1.4rem;
+}
+.report ul {
+  list-style: none;
+}
+.report ul > li {
+  position: relative;
+}
+.report ul > li::before {
+  /* o ponto quadrado do wordmark */
+  content: "";
+  position: absolute;
+  left: -1.1rem;
+  top: 0.72em;
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: var(--radius-sm);
+  background: hsl(var(--muted-foreground));
+}
+.report ol {
+  list-style: decimal;
+}
+.report ol > li::marker {
+  font-variant-numeric: lining-nums tabular-nums;
+  color: hsl(var(--muted-foreground));
+}
+.report li + li {
+  margin-top: 0.35em;
+}
+.report code {
+  font-size: 0.9em;
+}
+.report a {
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary));
+  text-underline-offset: 3px;
+}
+.report hr {
+  border: 0;
+  border-top: var(--rule-thin) solid hsl(var(--rule));
+}
+.report blockquote {
+  padding-left: 1rem;
+  border-left: var(--rule-thin) solid hsl(var(--input));
+  color: hsl(var(--muted-foreground));
+}
+.report table {
+  width: 100%;
+  border-collapse: collapse;
+  font-weight: 400;
+  font-size: 0.875rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.report th {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-align: left;
+  color: hsl(var(--muted-foreground));
+  border-bottom: var(--rule-thin) solid hsl(var(--input));
+  padding: 0.4rem 0.75rem 0.4rem 0;
+}
+.report td {
+  border-bottom: var(--rule-thin) solid hsl(var(--rule));
+  padding: 0.45rem 0.75rem 0.45rem 0;
 }

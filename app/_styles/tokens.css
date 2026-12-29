@@ -1,0 +1,102 @@
+/*
+ * finance.ai — tokens
+ * Fonte única de cor, tipo, forma, fio e motion. Cores em triplet HSL para
+ * que `hsl(var(--x) / <alpha>)` funcione nos utilitários do Tailwind.
+ *
+ * Direção: escuro vibrante. Preto neutro, cartões um tom acima, números
+ * grandes na geométrica do wordmark (Outfit) e cor forte só nos dados.
+ * Ação em branco; o verde da logo fica para a marca e a receita.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Superfícies ───────────────────────────────────────────────── */
+  --background: 150 9% 4.5%; /* preto neutro */
+  --foreground: 96 24% 95%;
+  --surface: 150 10% 8.2%; /* cartões */
+  --raised: 150 9% 12%; /* chips, botões secundários, diálogos */
+  --muted: 150 9% 12%;
+  --muted-foreground: 110 7% 60%;
+  --accent: 150 8% 15%; /* preenchimento de hover */
+  --accent-foreground: 96 24% 95%;
+
+  /* ── Fios ──────────────────────────────────────────────────────── */
+  --rule: 140 9% 14%; /* divisórias e borda dos cartões */
+  --input: 120 5% 42%; /* contorno de campo (≥ 3:1) */
+
+  /* ── Ação: branco ──────────────────────────────────────────────── */
+  /* Única cor de interação. Nunca representa dado. */
+  --primary: 96 24% 95%;
+  --primary-foreground: 150 9% 4.5%;
+  --ring: 96 24% 95%;
+
+  /* ── Erro e exclusão ───────────────────────────────────────────── */
+  /* Vermelho-rosado, distinto do coral da despesa. */
+  --destructive: 350 90% 66%;
+  --destructive-foreground: 150 9% 4.5%;
+
+  /* ── Fluxos (reservados para tipo de transação) ────────────────── */
+  --flow-income: 102 60% 58%; /* + depósito · o verde da logo, aceso */
+  --flow-expense: 11 100% 68%; /* − despesa · coral */
+  --flow-investment: 209 100% 71%; /* → investimento · azul */
+
+  /* ── Categorias (decoração dos blocos de gasto, nunca fluxo) ───── */
+  --cat-1: 40 95% 65%; /* âmbar */
+  --cat-2: 262 85% 76%; /* violeta */
+  --cat-3: 172 55% 55%; /* turquesa */
+  --cat-4: 30 35% 68%; /* areia */
+  --cat-5: 96 10% 70%; /* neutro */
+
+  /* ── Aliases shadcn ────────────────────────────────────────────── */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--raised);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--raised);
+  --secondary-foreground: var(--foreground);
+  --border: var(--rule);
+  --chart-1: var(--cat-1);
+  --chart-2: var(--cat-2);
+  --chart-3: var(--cat-3);
+  --chart-4: var(--cat-4);
+  --chart-5: var(--cat-5);
+
+  /* ── Tipo ──────────────────────────────────────────────────────── */
+  /* --font-outfit vem do next/font (app/_styles/fonts.ts). */
+  --font-sans: var(--font-outfit), sans-serif;
+  --weight-heading: 600;
+  --weight-figure: 600;
+
+  --text-caption: 0.8125rem; /* 13px */
+  --text-body: 0.9375rem; /* 15px */
+  --text-lead: 1.0625rem; /* 17px */
+  --text-title: 1.25rem; /* 20px — títulos de cartão */
+  --text-stat: 1.625rem; /* 26px — valores dos fluxos */
+  --text-display: clamp(2.25rem, 6vw, 3.5rem); /* título de página */
+  /* o saldo: escala com o cartão (container query), não com a tela */
+  --text-figure: clamp(3.25rem, 15cqi, 5.75rem);
+
+  /* ── Forma ─────────────────────────────────────────────────────── */
+  --radius-sm: 4px; /* barras */
+  --radius: 12px; /* controles, chips */
+  --radius-button: 14px;
+  --radius-panel: 24px; /* cartões */
+  --rule-thin: 1px;
+
+  /* ── Motion ────────────────────────────────────────────────────── */
+  --dur-quick: 140ms;
+  --dur-base: 240ms;
+  --dur-rise: 600ms;
+  --dur-grow: 900ms; /* barras do gráfico */
+  --dur-roll: 1300ms; /* contador do saldo */
+  --odometer-step: 1.2em; /* altura de cada casa da fita do contador */
+  --stagger: 50ms;
+  --rise-distance: 12px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-roll: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── Atmosfera: as listras onduladas do símbolo, bem no fundo ──── */
+  --wave: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='36'><path d='M0 18 C60 4 60 4 120 18 S180 32 240 18' fill='none' stroke='white' stroke-width='1.25'/></svg>");
+  --wave-opacity: 0.025;
+}

@@ -58,7 +58,10 @@ const TimeSelect = () => {
         onValueChange={(value) => setSelectedYear(Number(value))}
         defaultValue={String(selectedYear)}
       >
-        <SelectTrigger className="rounded-full w-[100px]">
+        <SelectTrigger
+          aria-label="Ano"
+          className="w-[96px] border-transparent bg-surface figures hover:bg-accent"
+        >
           <SelectValue placeholder="Ano" />
         </SelectTrigger>
         <SelectContent>
@@ -75,7 +78,10 @@ const TimeSelect = () => {
         onValueChange={(value) => setSelectedMonth(value)}
         defaultValue={selectedMonth}
       >
-        <SelectTrigger className="rounded-full w-[150px]">
+        <SelectTrigger
+          aria-label="Mês"
+          className="w-[148px] border-transparent bg-surface hover:bg-accent"
+        >
           <SelectValue placeholder="Mês" />
         </SelectTrigger>
         <SelectContent>

@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
+import "./_styles/tokens.css";
 import "./globals.css";
 import { ClerkProvider } from "@clerk/nextjs";
-import { dark } from "@clerk/themes";
-import { Mulish } from "next/font/google";
 import { Toaster } from "./_components/ui/sonner";
-
-const mulish = Mulish({
-  subsets: ["latin-ext"],
-});
+import { fontVariables } from "./_styles/fonts";
+import { clerkAppearance } from "./_styles/clerk-appearance";
 
 export const metadata: Metadata = {
-  title: "Financial App",
-  description: "A personal finance management application",
+  title: "finance.ai",
+  description:
+    "Registre depósitos, despesas e investimentos e acompanhe o saldo de cada mês.",
   icons: {
-    icon: "/logo.png", 
+    icon: "/logo.png",
   },
 };
 
@@ -23,11 +21,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${mulish.className} dark antialiased`}>
-        <ClerkProvider appearance={{ baseTheme: dark }}>
-          {children}
-        </ClerkProvider>
+    <html lang="pt-BR" className={`${fontVariables} dark`}>
+      <body className="antialiased">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-caption focus:font-medium focus:text-primary-foreground"
+        >
+          Pular para o conteúdo
+        </a>
+        <ClerkProvider appearance={clerkAppearance}>{children}</ClerkProvider>
         <Toaster />
       </body>
     </html>

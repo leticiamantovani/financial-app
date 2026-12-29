@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ScrollArea } from "@/app/_components/ui/scroll-area";
 import { Transaction } from "@prisma/client";
 import TransactionCardList from "./transaction-card-list";
 import { DataTable } from "@/app/_components/ui/data-table";
 import { transactionColumns } from "../_columns";
 import AddTransactionButton from "@/app/_components/add-transaction-button";
+import { Button } from "@/app/_components/ui/button";
 
 export default function TransactionPageContent({
   transactions,
@@ -31,57 +31,92 @@ export default function TransactionPageContent({
 
   const paginatedTransactions = transactions.slice(
     (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
+    currentPage * itemsPerPage,
   );
   const paginatedTableData = tableData.slice(
     (currentPage - 1) * itemsPerPage,
-    currentPage * itemsPerPage
+    currentPage * itemsPerPage,
   );
 
+  const isEmpty = transactions.length === 0;
+
   return (
-    <div className="p-6 space-y-6 flex flex-col overflow-hidden">
+    <main id="conteudo" className="mx-auto max-w-6xl px-4 md:px-8">
       {/* Cabeçalho */}
-      <div className="flex w-full items-center justify-between gap-2 flex-wrap">
-        <h1 className="text-2xl font-bold">Transações</h1>
+      <div className="flex flex-col gap-6 pb-6 pt-6 md:flex-row md:items-end md:justify-between md:pt-8">
+        <div>
+          <h1 className="display text-display animate-rise">Transações</h1>
+          <p
+            className="mt-3 text-lead text-muted-foreground animate-rise"
+            style={{ "--i": 1 } as React.CSSProperties}
+          >
+            {isEmpty ? (
+              "Nenhuma ainda."
+            ) : (
+              <>
+                <span className="figures">{transactions.length}</span>{" "}
+                {transactions.length === 1 ? "registro" : "registros"}, da mais
+                recente para a mais antiga.
+              </>
+            )}
+          </p>
+        </div>
         <AddTransactionButton userCanAddTransaction={userCanAddTransaction} />
       </div>
 
-      {/* Tabela Desktop */}
-      <ScrollArea className="hidden md:block h-full">
-        <div className="border rounded-lg">
-          <DataTable columns={transactionColumns} data={paginatedTableData} />
+      {isEmpty ? (
+        <div className="panel p-8">
+          <p className="max-w-[48ch] text-lead text-muted-foreground">
+            Seu livro ainda está em branco. Lance um depósito, uma despesa ou um
+            investimento e ele aparece aqui com data, categoria e valor.
+          </p>
         </div>
-      </ScrollArea>
+      ) : (
+        <>
+          {/* Tabela desktop */}
+          <div className="panel hidden px-7 pb-3 pt-4 md:block">
+            <DataTable
+              columns={transactionColumns}
+              data={paginatedTableData}
+              caption="Todas as transações"
+              emptyMessage="Nenhuma transação nesta página."
+            />
+          </div>
 
-      {/* Cards Mobile */}
-      <div className="md:hidden">
-        <TransactionCardList transactions={paginatedTransactions} />
-      </div>
+          {/* Extrato mobile */}
+          <TransactionCardList transactions={paginatedTransactions} />
+        </>
+      )}
 
       {/* Paginação para todas as telas */}
       {totalPages > 1 && (
-        <div className="flex justify-center items-center gap-4 pt-4">
-          <button
+        <nav
+          aria-label="Paginação"
+          className="mt-8 flex items-center justify-between gap-4"
+        >
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
             disabled={currentPage === 1}
-            className="px-3 py-1 rounded border text-sm hover:bg-accent disabled:opacity-50"
           >
-            Anterior
-          </button>
-          <span className="text-sm text-muted-foreground">
+            <span aria-hidden>←</span>
+            <span className="sr-only sm:not-sr-only">Anterior</span>
+          </Button>
+          <span className="whitespace-nowrap text-caption figures text-muted-foreground">
             Página {currentPage} de {totalPages}
           </span>
-          <button
-            onClick={() =>
-              setCurrentPage((p) => (p < totalPages ? p + 1 : p))
-            }
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setCurrentPage((p) => (p < totalPages ? p + 1 : p))}
             disabled={currentPage === totalPages}
-            className="px-3 py-1 rounded border text-sm hover:bg-accent disabled:opacity-50"
           >
-            Próxima
-          </button>
-        </div>
+            <span className="sr-only sm:not-sr-only">Próxima</span>
+            <span aria-hidden>→</span>
+          </Button>
+        </nav>
       )}
-    </div>
+    </main>
   );
 }

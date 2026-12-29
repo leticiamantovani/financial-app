@@ -4,3 +4,15 @@ export const formatCurrency = (value: number) => {
     currency: "BRL",
   }).format(value);
 };
+
+/** Separa sinal, inteiros e centavos para compor valores em destaque. */
+export const splitCurrency = (value: number) => {
+  const [integer, cents] = new Intl.NumberFormat("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+    .format(Math.abs(value))
+    .split(",");
+
+  return { negative: value < 0, integer, cents };
+};

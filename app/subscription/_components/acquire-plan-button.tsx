@@ -27,21 +27,18 @@ const AquirePlanButton = () => {
   const hasSubscription = user?.publicMetadata.subscriptionPlan === "premium";
   if (hasSubscription) {
     return (
-      <Button className="w-full rounded-full font-bold">
+      <Button variant="outline" className="w-full" asChild>
         <Link
           href={`${process.env.NEXT_PUBLIC_CUSTOMER_PORTAL_URL as string}?prefilled_email=${user.emailAddresses[0].emailAddress}`}
         >
-          Gerenciar Plano
+          Gerenciar assinatura
         </Link>
       </Button>
     );
   }
   return (
-    <Button
-      className="w-full rounded-full font-bold"
-      onClick={handleAcquirePlanClick}
-    >
-      Adquirir Plano
+    <Button className="w-full" onClick={handleAcquirePlanClick}>
+      Assinar Premium
     </Button>
   );
 };
